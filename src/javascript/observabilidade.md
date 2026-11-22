@@ -26,17 +26,9 @@ $ yarn add bunyan
 ````
 
 Depois de instalado os pacotes necessários iremos criar um ponto central para as chamadas dos logs, a opção mais simples
-e efetiva é criar um arquivo chamado `console.ts` na raiz do seu projeto usando o código abaixo:
+e efetiva é criar um arquivo chamado `logger.ts` na raiz do seu projeto usando o código abaixo:
 
 ````ts
-/**
- * Copyright (c) 2024-present, Bruno Carvalho de Araujo.
- * All rights reserved.
- *
- * This source code is licensed under the license found in the LICENSE file in
- * the root directory of this source tree.
- */
-
 import bunyan, { type LoggerOptions, type Stream } from 'bunyan'
 import process from 'node:process'
 import path from 'node:path'
@@ -77,7 +69,7 @@ export default logger
 Em seguida você poderá executar as chamadas ao nosso serviço de logs como no exemplo abaixo:
 
 ````ts
-import console from './console'
+import logger from './logger'
 import express from 'express'
 import { Account } from './services/Account'
 
@@ -88,17 +80,17 @@ app.get('/reset-password', async (request, response) => {
   const { body: { email } } = request
 
   try {
-    console.info({ email }, 'iniciando fluxo de  de envio de email de reset de senha')
+    logger.info({ email }, 'iniciando fluxo de  de envio de email de reset de senha')
 
     await account.reset(email)
 
-    console.info({ email }, 'concluído com sucesso o fluxo de envio de email de reset de senha')
+    logger.info({ email }, 'concluído com sucesso o fluxo de envio de email de reset de senha')
 
     response
       .status(200)
       .json({ message: 'Email de reset de senha enviado com sucesso' })
   } catch (error) {
-    console.error({ error, email }, 'ocorreu um erro ao enviar o email de reset de senha')
+    logger.error({ error, email }, 'ocorreu um erro ao enviar o email de reset de senha')
 
     response
       .status(500)
@@ -107,20 +99,20 @@ app.get('/reset-password', async (request, response) => {
 })
 
 app.listen(3000, () => {
-  console.info('Example app listening on port 3000')
+  logger.info('Example app listening on port 3000')
 })
 ````
 
-Perceba que a primeira coisa que fizemos foi importar o arquivo `console.js`, dessa forma podemos simplificar as chamadas ao nosso logger, como mostrado nas linhas 12, 16, 22 e 28.
+Perceba que a primeira coisa que fizemos foi importar o arquivo `logger.js`, dessa forma podemos simplificar as chamadas ao nosso logger, como mostrado nas linhas 12, 16, 22 e 28.
 
 Um ponto importante a se lembrar é que os logs devem conter uma das seguintes estrutura:
 
 ````ts
-console.info('mensagem de exemplo')
-console.info({ propriedade: 'valor' }, 'mensagem de exemplo')
-console.error({ propriedade: 'valor', error }, 'mensagem de exemplo')
-console.debug({ propriedade: 'valor' }, 'mensagem de exemplo')
-console.trace({ propriedade: 'valor' }, 'mensagem de exemplo')
+logger.info('mensagem de exemplo')
+logger.info({ propriedade: 'valor' }, 'mensagem de exemplo')
+logger.error({ propriedade: 'valor', error }, 'mensagem de exemplo')
+logger.debug({ propriedade: 'valor' }, 'mensagem de exemplo')
+logger.trace({ propriedade: 'valor' }, 'mensagem de exemplo')
 ````
 
 Caso os logs fiquem difíceis de ler, você pode utilizar alterar o package.json e efetuar a alteração como no exemplo abaixo:
@@ -142,9 +134,9 @@ valor é `info=30`, mas você pode alterar para `debug=20` ou `trace=10` para te
 Para garantir que seja possível extrair o máximo de informações dos logs é importante que eles sejam padronizados, para
 isso você pode deve seguir o seguinte padrão de estrutura:
 
-- `level`: Nível do log, podendo ser `info`, `debug`, `trace` ou `error`, ou seja, `console.info`, `console.debug` e etc.
+- `level`: Nível do log, podendo ser `info`, `debug`, `trace` ou `error`, ou seja, `logger.info`, `logger.debug` e etc.
 - `message`: Mensagem que será exibida no log, por exemplo: `iniciando fluxo de  de envio de email de reset de senha`,
-ou seja `console.info({ email }, 'iniciando fluxo de  de envio de email de reset de senha')`, deixe claro o que está
+ou seja `logger.info({ email }, 'iniciando fluxo de  de envio de email de reset de senha')`, deixe claro o que está
 sendo executado pelo serviço para facilitar a leitura e entendimento do fluxo.
 
 ## Pontos de atenção
