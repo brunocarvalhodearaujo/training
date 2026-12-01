@@ -25,3 +25,17 @@ console.log(currencyUSD(amount))
 R$ 59,90
 $59.90
 ```
+
+
+## `AbortSignal.any`
+
+A função `AbortSignal.any()` permite que você combine múltiplos sinais de abortamento em um único sinal. O sinal combinado será abortado assim que qualquer um dos sinais fornecidos for abortado. Isso é útil quando você deseja cancelar uma operação se qualquer uma de várias condições for atendida.
+
+````typescript
+const controller = new AbortController()
+const signal = AbortSignal.any([
+  controller.signal,
+  AbortSignal.timeout(5000)
+])
+await fetch('/api/data', { signal })
+````
