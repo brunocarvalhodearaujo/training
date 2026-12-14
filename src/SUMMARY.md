@@ -39,6 +39,11 @@
   - [Projeto 3: Servidor Express simples](./javascript/projetos/03-express-simple-server.md)
   - [Projeto 4: App de controle de tarefas com Node.js, Express, MySQL e React](./javascript/projetos/04-app-tasks.md)
 
+# LLMs (Modelos de Linguagem Grande)
+
+- [Como acelerar LLMs locais com DFlash e decodificação especulativa](./llm/como-acelerar-llms-com-dflash-e-decodificacao-especulativa.md)
+- [Como acelerar LLMs locais com Multi-Token Prediction (MTP) no llama.cpp](./llm/multi-token-prediction-llama-cpp.md)
+
 # DevOps
 
 - [Introdução](./devops/README.md)
