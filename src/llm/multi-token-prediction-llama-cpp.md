@@ -1,7 +1,4 @@
----
-description: Rode o Qwen3.6 27B em uma RTX 3090 e veja como a Predição Multi-Token (MTP) com o llama.cpp quase dobra a velocidade de inferência local sem trocar de GPU ou reduzir o modelo, mantendo a qualidade da saída praticamente intacta.
-title: Como acelerar LLMs locais com Multi-Token Prediction (MTP) no llama.cpp
----
+#  Multi-Token Prediction (MTP) no llama.cpp
 
 E se você pudesse deixar modelos de linguagem grandes mais rápidos **sem trocar de GPU, mudar de máquina ou recorrer a um modelo menor**? É exatamente isso que vamos testar neste guia usando a **Predição Multi-Token**, também conhecida como *Multi-Token Prediction* (ou simplesmente **MTP**).
 

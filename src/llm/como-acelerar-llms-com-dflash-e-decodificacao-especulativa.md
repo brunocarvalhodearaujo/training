@@ -1,7 +1,4 @@
----
-description: Como acelerar a inferência local de LLMs usando o DFlash (decodificação especulativa) e Flash Attention no llama.cpp, com um experimento prático comparando baseline e ganhos de velocidade.
-title: Como acelerar LLMs locais com DFlash e decodificação especulativa
----
+# Como acelerar LLMs locais com DFlash e decodificação especulativa
 
 Nas últimas semanas, a comunidade [`r/LocalLLaMA`](https://www.reddit.com/r/LocalLLaMA/) tem muita empolgação em torno de dois temas que transformam a inferência local: **decodificação especulativa** (com o projeto chamado *DFlash*) e um melhor gerenciamento do cache de chaves-valor (*KV-cache*). O ponto interessante é que muitos estão conseguindo grandes ganhos de velocidade sem trocar de hardware.
 
